@@ -40,7 +40,7 @@ class WarmingUpIntro extends Module
 
   public function new()
   {
-    super('WarmingUpIntro');
+  super('WarmingUpIntro');
   }
 
   override function onCountdownStart(event:CountdownScriptEvent):Void

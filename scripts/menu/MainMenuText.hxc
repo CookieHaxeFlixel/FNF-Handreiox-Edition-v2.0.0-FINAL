@@ -2,21 +2,54 @@ import flixel.FlxG;
 import funkin.ui.mainmenu.MainMenuState;
 import funkin.util.Constants;
 import funkin.modding.module.Module;
+import funkin.modding.events.ScriptEvent;
+import funkin.save.Save;
+import haxe.Json;
 
 class MainMenuText extends Module
 {
-  public function new()
-  {
-    super('MainMenuText');
-  }
-  
-  override function onUpdate(event:UpdateScriptEvent)
-  {
-	  super.onUpdate(event);
-    
-    if (Std.isOfType(FlxG.state, MainMenuState))
-    {
-      FlxG.state.leftWatermarkText.text = "Friday Night Funkin': " + Constants.VERSION + " (Handreiox Edition: v2.0.0 | [FINAL VERSION] PROTOTYPE: Build 02)";
-    }
-  }
-}/
+	// PRECISA ser a mesma chave usada no BuildWatermark.hxc
+	static final SAVE_KEY:String = "buildWatermark_data_v2";
+
+	// valor lido do JSON (cacheado, não lê o save toda hora)
+	var buildNumber:String = "";
+
+	public function new()
+	{
+		super("MainMenuText", 1000);
+	}
+
+	override function onCreate(event:ScriptEvent):Void
+	{
+		super.onCreate(event);
+
+		try
+		{
+			var savedRaw:String = Save.instance.modOptions.get(SAVE_KEY);
+
+			if (savedRaw != null)
+			{
+				var parsed:Dynamic = Json.parse(savedRaw);
+				if (parsed != null && parsed.buildNumber != null)
+				{
+					buildNumber = parsed.buildNumber;
+				}
+			}
+		}
+		catch (e:Dynamic)
+		{
+			// mantém buildNumber vazio se algo falhar
+		}
+	}
+
+	override function onUpdate(event:UpdateScriptEvent)
+	{
+		super.onUpdate(event);
+
+		if (Std.isOfType(FlxG.state, MainMenuState))
+		{
+			FlxG.state.leftWatermarkText.text = "Friday Night Funkin': " + Constants.VERSION
+				+ " (Handreiox Edition: v2.0.0 | [FINAL VERSION] PROTOTYPE: Build " + buildNumber + ")";
+		}
+	}
+}
