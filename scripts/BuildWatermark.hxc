@@ -4,8 +4,8 @@ import flixel.FlxG;
 import flixel.text.FlxText;
 import flixel.text.FlxTextBorderStyle;
 import flixel.util.FlxColor;
-import funkin.ui.story.StoryMenuState;
 import funkin.save.Save;
+import haxe.Json;
 import Date;
 
 /**
@@ -15,9 +15,10 @@ import Date;
  * NÃO precisa recompilar o jogo. É um Module (script global),
  * carregado automaticamente pelo sistema de mods oficial.
  *
- * Aparece em TODOS os states, EXCETO StoryMenuState.
+ * Aparece em TODOS os states.
  * Visual igual ao overlay de FPS: fonte fina, contorno preto,
- * canto da tela, texto branco.
+ * canto da tela, texto branco. O horário fica ATUALIZANDO AO
+ * VIVO (com segundos) enquanto o jogo roda.
  *
  * COMO INSTALAR (sem editar nenhum arquivo do jogo):
  * 1. Crie a pasta do seu mod dentro de "mods", exemplo:
@@ -27,11 +28,6 @@ import Date;
  *    sozinho pelo Polymod, sem tocar em nada do source.
  *
  * Edite BUILD_NUMBER e MOD_NAME logo abaixo, dentro da classe.
- *
- * NOTA TÉCNICA: em vez de reaproveitar um único FlxText entre
- * states (frágil, pois o state antigo pode destruir o objeto
- * mesmo removido a tempo), criamos um texto NOVO a cada troca
- * de tela. Mais barato que parece e evita null reference.
  * ----------------------------------------------------
  */
 class BuildWatermark extends Module
@@ -39,10 +35,21 @@ class BuildWatermark extends Module
 	// ---- EDITE AQUI ----
 	static final BUILD_NUMBER:String = "02";
 	static final MOD_NAME:String = "Handreiox Edition";
+
+	// valor inicial do contador (só é usado na PRIMEIRA vez que roda,
+	// se ainda não existir nenhum save salvo).
+	static final STARTING_OPEN_COUNT:Int = 48;
 	// ---------------------
 
-	// texto já pronto, calculado uma vez em onCreate
+	static final SAVE_KEY:String = "buildWatermark_data_v2";
+
 	var buildText:String = "";
+	var initialized:Bool = false;
+	var openCount:Int = 0;
+
+	// referência do texto atualmente na tela, pra atualizar o
+	// horário ao vivo sem precisar trocar de state
+	var currentWm:FlxText;
 
 	public function new()
 	{
@@ -55,39 +62,94 @@ class BuildWatermark extends Module
 		return n < 10 ? "0" + n : "" + n;
 	}
 
-	override function onCreate(event:ScriptEvent):Void
+	function formatNow():String
 	{
-		super.onCreate(event);
+		var now:Date = Date.now();
+		return pad(now.getDate()) + "/" + pad(now.getMonth() + 1) + "/" + now.getFullYear()
+			+ " " + pad(now.getHours()) + ":" + pad(now.getMinutes()) + ":" + pad(now.getSeconds());
+	}
 
-		try
+	function saveData():Void
+	{
+		var dataObj = {
+			buildNumber: BUILD_NUMBER,
+			modName: MOD_NAME,
+			openCount: openCount
+		};
+
+		Save.instance.modOptions.set(SAVE_KEY, Json.stringify(dataObj));
+		Save.instance.flush();
+	}
+
+	function rebuildText():Void
+	{
+		buildText = "Build " + BUILD_NUMBER + " - " + MOD_NAME
+			+ "\nBUILD NUMBER: " + openCount + " - " + formatNow()
+			+ "\nPREVIEW";
+	}
+
+	override function onUpdate(event:UpdateScriptEvent):Void
+	{
+		super.onUpdate(event);
+
+		if (!initialized)
 		{
-			// FlxG.save é bloqueado pra scripts (segurança), então usamos
-			// a API oficial de save pra mods: Save.instance.modOptions.
-			var openCount:Null<Int> = Save.instance.modOptions.get("buildWatermark_openCount");
-			if (openCount == null)
+			try
 			{
-				openCount = 0;
+				var savedRaw:String = Save.instance.modOptions.get(SAVE_KEY);
+
+				if (savedRaw != null)
+				{
+					try
+					{
+						var parsed:Dynamic = Json.parse(savedRaw);
+						if (parsed != null && parsed.openCount != null)
+						{
+							openCount = parsed.openCount;
+						}
+						else
+						{
+							openCount = STARTING_OPEN_COUNT;
+						}
+					}
+					catch (e:Dynamic)
+					{
+						openCount = STARTING_OPEN_COUNT;
+					}
+				}
+				else
+				{
+					openCount = STARTING_OPEN_COUNT;
+				}
+
+				openCount++;
+
+				saveData();
+				rebuildText();
+
+				initialized = true;
 			}
-			openCount++;
-			Save.instance.modOptions.set("buildWatermark_openCount", openCount);
-			Save.instance.flush();
+			catch (e:Dynamic)
+			{
+				buildText = "Build " + BUILD_NUMBER + " - " + MOD_NAME + "\nPREVIEW";
+			}
 
-			var now:Date = Date.now();
-			var dateStr:String = pad(now.getDate()) + "/" + pad(now.getMonth() + 1) + "/" + now.getFullYear();
-
-			buildText = "Build " + BUILD_NUMBER + " - " + MOD_NAME
-				+ "\nBUILD NUMBER: " + openCount + " - " + dateStr
-				+ "\nPREVIEW";
+			return;
 		}
-		catch (e:Dynamic)
+
+		// atualiza a hora (com segundos) todo frame, ao vivo
+		rebuildText();
+
+		if (currentWm != null)
 		{
-			// se algo falhar aqui, ainda garantimos um texto minimo
-			buildText = "Build " + BUILD_NUMBER + " - " + MOD_NAME + "\nPREVIEW";
+			currentWm.text = buildText;
+			currentWm.updateHitbox();
+			currentWm.x = FlxG.width - currentWm.width - 6;
+			currentWm.y = FlxG.height - currentWm.height - 6;
 		}
 	}
 
-	// Cria um FlxText novo e adiciona no state que acabou de abrir,
-	// a menos que seja o StoryMenuState.
+	// Cria um FlxText novo e adiciona no state que acabou de abrir.
 	override function onStateChangeEnd(event:StateChangeScriptEvent):Void
 	{
 		super.onStateChangeEnd(event);
@@ -95,9 +157,7 @@ class BuildWatermark extends Module
 		try
 		{
 			if (event == null || event.targetState == null) return;
-
-			// var isStoryMenu:Bool = Std.isOfType(event.targetState, StoryMenuState);
-			// if (isStoryMenu) return;
+			if (buildText == "") return; // ainda não inicializou, espera o próximo state
 
 			var wm:FlxText = new FlxText(0, 0, 0, buildText, 12);
 			wm.setFormat(null, 12, FlxColor.WHITE, "right", FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
@@ -115,6 +175,8 @@ class BuildWatermark extends Module
 			wm.y = FlxG.height - wm.height - 6;
 
 			event.targetState.add(wm);
+
+			currentWm = wm;
 		}
 		catch (e:Dynamic)
 		{
