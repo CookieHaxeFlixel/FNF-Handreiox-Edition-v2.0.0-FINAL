@@ -1,0 +1,75 @@
+{
+ "version": "1.0.0",
+ "name": "Quarto",
+ "props": [
+  {
+   "assetPath": "BGS_20251031094244",
+   "atlasSettings": null,
+   "name": "Parede",
+   "position": [-580, -178],
+   "scale": [
+	1.4,
+	1.1
+],
+   "startingAnimation": ""
+  },
+  {
+   "assetPath": "BGS_20251031094252",
+   "atlasSettings": null,
+   "name": "Mesa",
+   "position": [-93, -84],
+   "scale": 1,
+   "startingAnimation": "",
+   "zIndex": 1
+  },
+  {
+   "assetPath": "BGS_20251031094246",
+   "atlasSettings": null,
+   "name": "Lampada",
+   "position": [-233, -133],
+   "scale": 1,
+   "startingAnimation": "",
+   "zIndex": 2
+  },
+  {
+   "assetPath": "BGS_20251031094251",
+   "atlasSettings": null,
+   "name": "Cama",
+   "position": [-779, -254],
+   "scale": [
+	1.35,
+	1.1
+],
+   "startingAnimation": "",
+   "zIndex": 3
+  },
+  {
+   "assetPath": "BGS_20251031094248",
+   "atlasSettings": null,
+   "name": "Poster",
+   "position": [-133, -158],
+   "scale": 1,
+   "startingAnimation": "",
+   "zIndex": 4
+  }
+ ],
+ "characters": {
+  "bf": {
+   "cameraOffsets": [-100, -100],
+   "position": [1006.5, 839],
+   "zIndex": 300
+  },
+  "dad": {
+   "cameraOffsets": [150, -100],
+   "position": [616, 793],
+   "zIndex": 200
+  },
+  "gf": {
+   "cameraOffsets": [0, 0],
+   "position": [715, 783],
+   "zIndex": 100
+  }
+ },
+ "cameraZoom": 1.03,
+ "directory": "tutorial"
+}

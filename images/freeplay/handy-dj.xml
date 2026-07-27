@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="handy-dj.png">
+	<!-- Created using the Spritesheet and XML generator -->
+	<!-- https://uncertainprod.github.io/FNF-Spritesheet-XML-generator-Web -->
+	<SubTexture name="atlas0000" x="0" y="0" width="804" height="1004" frameX="2" frameY="2" frameWidth="800" frameHeight="1000"/>
+</TextureAtlas>

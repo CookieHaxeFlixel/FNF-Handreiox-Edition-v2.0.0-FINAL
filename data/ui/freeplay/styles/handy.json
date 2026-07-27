@@ -1,0 +1,9 @@
+{
+  "version": "1.0.0",
+  "bgAsset": "freeplay/freeplayBGhandyph",
+  "selectorAsset": "freeplay/freeplayhandySelector",
+  "numbersAsset": "digitalHandy_numbers",
+  "capsuleAsset": "freeplay/freeplayCapsule/capsule/freeplayCapsule_handy",
+  "capsuleTextColors": ["#3173ff", "#3173ff"],
+  "startDelay": 1.0
+}

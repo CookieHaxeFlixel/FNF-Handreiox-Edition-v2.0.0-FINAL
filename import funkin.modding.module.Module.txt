@@ -1,0 +1,91 @@
+import funkin.modding.module.Module;
+import funkin.modding.events.ScriptEvent;
+import flixel.FlxG;
+import flixel.text.FlxText;
+import flixel.text.FlxTextBorderStyle;
+import flixel.util.FlxColor;
+import funkin.ui.story.StoryMenuState;
+import funkin.save.Save;
+import Date;
+
+class BuildWatermark extends Module
+{
+	static final BUILD_NUMBER:String = "01";
+	static final MOD_NAME:String = "Handreiox Edition";
+
+	var buildText:String = "";
+
+	public function new()
+	{
+		super("BuildWatermark", 999);
+	}
+
+	function pad(n:Int):String
+	{
+		return n < 10 ? "0" + n : "" + n;
+	}
+
+	override function onCreate(event:ScriptEvent):Void
+	{
+		super.onCreate(event);
+
+		try
+		{
+			var openCount:Null<Int> = Save.instance.modOptions.get("buildWatermark_openCount");
+			if (openCount == null)
+			{
+				openCount = 0;
+			}
+			openCount++;
+			Save.instance.modOptions.set("buildWatermark_openCount", openCount);
+			Save.instance.flush();
+
+			var now:Date = Date.now();
+			var dateStr:String = pad(now.getDate()) + "/" + pad(now.getMonth() + 1) + "/" + now.getFullYear();
+
+                        // numero travado para n ter build diferente
+			buildText = "Build " + BUILD_NUMBER + " - " + MOD_NAME
+				+ "\nBUILD NUMBER: 31" + "\nPREVIEW" + " - " + dateStr;
+			
+		}
+		catch (e:Dynamic)
+		{
+
+			buildText = "Build " + BUILD_NUMBER + " - " + MOD_NAME + "\nPREVIEW";
+		}
+	}
+
+	override function onStateChangeEnd(event:StateChangeScriptEvent):Void
+	{
+		super.onStateChangeEnd(event);
+
+		try
+		{
+			if (event == null || event.targetState == null) return;
+
+			// var isStoryMenu:Bool = Std.isOfType(event.targetState, StoryMenuState);
+			// if (isStoryMenu) return;
+
+			var wm:FlxText = new FlxText(0, 0, 0, buildText, 12);
+			wm.setFormat(null, 12, FlxColor.WHITE, "right", FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+			wm.borderSize = 1;
+			wm.scrollFactor.set();
+			wm.zIndex = 999999;
+
+			if (FlxG.camera != null)
+			{
+				wm.cameras = [FlxG.camera];
+			}
+
+			wm.updateHitbox();
+			wm.x = FlxG.width - wm.width - 6;
+			wm.y = FlxG.height - wm.height - 6;
+
+			event.targetState.add(wm);
+		}
+		catch (e:Dynamic)
+		{
+			// nunca deixa a watermark travar o jogo
+		}
+	}
+}

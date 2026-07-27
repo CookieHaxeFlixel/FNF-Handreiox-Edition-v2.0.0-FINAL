@@ -1,0 +1,45 @@
+{
+ "version": "2.2.4",
+ "songName": "Luyoko",
+ "artist": "Koni",
+ "charter": "CookiePiscaEpic + Handreiox + VitorCraftGamer",
+ "offsets": { },
+ "playData": {
+  "difficulties": [
+   "easy",
+   "normal",
+   "hard"
+  ],
+  "characters": {
+   "player": "handreiox",
+   "girlfriend": "monick",
+   "opponent": "mathew",
+   "opponentVocals": [
+    "mathew"
+   ],
+   "playerVocals": [
+    "handreiox"
+   ]
+  },
+  "stage": "mainStage",
+  "noteStyle": "funkin",
+  "ratings": {
+   "easy": 5,
+   "normal": 6,
+   "hard": 8
+  },
+  "album": "hED_vol1",
+  "stickerPack": "stickers-set-bolotas",
+  "previewStart": 0.079607013183698,
+  "previewEnd": 0.26406228763373
+ },
+ "generatedBy": "Friday Night Funkin' - v0.8.5",
+ "timeChanges": [
+  {
+   "t": 0,
+   "b": 0,
+   "bpm": 153,
+   "bt": [4, 4, 4, 4]
+  }
+ ]
+}

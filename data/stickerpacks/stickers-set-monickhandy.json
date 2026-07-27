@@ -1,0 +1,13 @@
+{
+  "version": "1.0.0",
+  "name": "stickers-set-monickhandy",
+  "artist": "Handreiox",
+  "stickers": [
+    "transitionSwag/stickers-set-handy/HandySticker1",
+    "transitionSwag/stickers-set-handy/HandySticker2",
+    "transitionSwag/stickers-set-handy/HandySticker3",
+    "transitionSwag/stickers-set-handy/MonickSticker1",
+    "transitionSwag/stickers-set-handy/MonickSticker2",
+    "transitionSwag/stickers-set-handy/MonickSticker3"
+  ]
+}

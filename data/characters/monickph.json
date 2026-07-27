@@ -1,0 +1,13 @@
+{
+  "version": "1.0.0",
+  "name": "Monick-ph",
+  "assetPath": "characters/Monick_ph",
+  "singTime": 8.0,
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "idle",
+      "offsets": [0, 0]
+    }
+  ]
+}

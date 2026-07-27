@@ -1,0 +1,22 @@
+import flixel.FlxG;
+import funkin.ui.mainmenu.MainMenuState;
+import funkin.util.Constants;
+import funkin.modding.module.Module;
+
+class MainMenuText extends Module
+{
+  public function new()
+  {
+    super('MainMenuText');
+  }
+  
+  override function onUpdate(event:UpdateScriptEvent)
+  {
+	  super.onUpdate(event);
+    
+    if (Std.isOfType(FlxG.state, MainMenuState))
+    {
+      FlxG.state.leftWatermarkText.text = "Friday Night Funkin': " + Constants.VERSION + " (Handreiox Edition: v2.0.0 | [FINAL VERSION] PROTOTYPE: Build 02)";
+    }
+  }
+}/

@@ -1,0 +1,34 @@
+import funkin.play.character.SparrowCharacter;
+import flixel.util.FlxTimer;
+
+class MonickCharacter extends SparrowCharacter
+{
+  var comboTimer:FlxTimer;
+
+  public function new()
+  {
+    super('monick');
+  }
+
+  override function onNoteHit(event:HitNoteScriptEvent):Void
+  {
+    super.onNoteHit(event);
+
+    if (event.comboCount == 50)
+    {
+      if (comboTimer != null) comboTimer.cancel();
+      playAnimation('50 Combo', true);
+      comboTimer = new FlxTimer().start(15.0, function(_) {
+        playAnimation('idle', true);
+      });
+    }
+    else if (event.comboCount == 100)
+    {
+      if (comboTimer != null) comboTimer.cancel();
+      playAnimation('100 Combo', true);
+      comboTimer = new FlxTimer().start(15.0, function(_) {
+        playAnimation('idle', true);
+      });
+    }
+  }
+}

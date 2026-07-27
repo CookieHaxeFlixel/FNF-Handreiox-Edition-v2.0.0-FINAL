@@ -1,0 +1,48 @@
+import funkin.play.stage.Stage;
+import funkin.graphics.shaders.AdjustColorShader;
+import funkin.play.character.BaseCharacter;
+import funkin.play.character.CharacterType;
+
+class ShaderQuartoStage extends Stage
+{
+  var colorShader:AdjustColorShader;
+
+  function new()
+  {
+    super('quarto');
+  }
+
+  override function onCreate(event:ScriptEvent):Void
+  {
+    super.onCreate(event);
+  }
+
+  override function buildStage():Void
+  {
+    super.buildStage();
+
+    colorShader = new AdjustColorShader();
+    colorShader.hue = 3;
+    colorShader.saturation = 15;
+    colorShader.contrast = 5;
+    colorShader.brightness = 5;
+
+    var propNames = ['Parede', 'Mesa', 'Lampada', 'Cama', 'Poster'];
+    for (propName in propNames)
+    {
+      var prop = getNamedProp(propName);
+      if (prop != null) prop.shader = colorShader;
+    }
+  }
+
+  override function addCharacter(character:BaseCharacter, charType:CharacterType):Void
+  {
+    super.addCharacter(character, charType);
+    character.shader = colorShader;
+  }
+
+  function onUpdate(event:UpdateScriptEvent):Void
+  {
+    super.onUpdate(event);
+  }
+}

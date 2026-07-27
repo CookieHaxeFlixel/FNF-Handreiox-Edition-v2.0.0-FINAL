@@ -1,0 +1,18 @@
+import funkin.save.Save;
+import funkin.play.song.Song;
+
+class LuyokoSong extends Song
+{
+  public function new()
+  {
+    super('luyoko');
+  }
+
+  public override function isSongNew(currentDifficulty:String, currentVariation:String):Bool
+  {
+    {
+      return !Save.instance.hasBeatenSong(this.id, null, '');
+    }
+    return false;
+  }
+}

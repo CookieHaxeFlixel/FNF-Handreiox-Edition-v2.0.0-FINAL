@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="handreioxpixel.png">
+	<!-- Created using the Spritesheet and XML generator -->
+	<!-- https://uncertainprod.github.io/FNF-Spritesheet-XML-generator-Web -->
+	<SubTexture name="confirm0000" x="91" y="0" width="45" height="33" frameX="1" frameY="1" frameWidth="43" frameHeight="32"/>
+	<SubTexture name="confirm0001" x="0" y="0" width="47" height="34" frameX="2" frameY="0" frameWidth="43" frameHeight="32"/>
+	<SubTexture name="confirm0002" x="0" y="34" width="44" height="36" frameX="-1" frameY="2" frameWidth="43" frameHeight="32"/>
+	<SubTexture name="confirm0003" x="47" y="0" width="44" height="34" frameX="-1" frameY="1" frameWidth="43" frameHeight="32"/>
+	<SubTexture name="idle0000" x="91" y="0" width="45" height="33" frameX="1" frameY="1" frameWidth="43" frameHeight="32"/>
+	<SubTexture name="confirm-hold0000" x="47" y="0" width="44" height="34" frameX="-1" frameY="1" frameWidth="43" frameHeight="32"/>
+</TextureAtlas>

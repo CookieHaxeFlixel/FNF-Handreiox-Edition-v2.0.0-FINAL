@@ -1,0 +1,46 @@
+import funkin.modding.module.Module;
+import funkin.ui.title.TitleState;
+import flixel.FlxG;
+import flixel.FlxSprite;
+import funkin.graphics.FunkinSprite;
+
+class TitleModule extends Module {
+    public function new() {
+        super("TitleModule");
+    }
+
+    public override function onUpdate(event) {
+        super.onUpdate(event);
+
+        if (FlxG.state != null && Std.isOfType(FlxG.state, TitleState)) {
+            var titleState:TitleState = FlxG.state;
+            modifyTitleScreen(titleState);
+        }
+    }
+
+    function modifyTitleScreen(titleState:TitleState) {
+        for (member in titleState.members) {
+            if (member != null && Std.isOfType(member, FunkinSprite)) {
+                var sprite:FunkinSprite = member;
+                if (sprite.width > FlxG.width && sprite.height >= FlxG.height) {
+                    sprite.loadGraphic(Paths.image('TitleMenuBG'));
+                    sprite.setGraphicSize(FlxG.width, FlxG.height);
+                    sprite.updateHitbox();
+                    sprite.screenCenter();
+                   // trace("Background");
+                    return;
+                }
+            }
+        }
+
+        if (titleState.gfDance != null && titleState.gfDance.visible) {
+            titleState.gfDance.visible = false;
+           // trace("GF");
+        }
+
+        if (titleState.logoBl != null) {
+            titleState.logoBl.screenCenter();
+           // trace("Logo");
+        }
+    }
+}

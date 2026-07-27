@@ -1,0 +1,80 @@
+{
+  "version": "1.0.3",
+  "name": "Handy Room",
+  "props": [
+    {
+      "alpha": 1,
+      "angle": 0,
+      "animType": "sparrow",
+      "animations": [      ],
+      "assetPath": "image1",
+      "blend": "",
+      "color": "#FFFFFF",
+      "danceEvery": 0,
+      "flipX": null,
+      "flipY": null,
+      "isPixel": false,
+      "name": "bg",
+      "position": [
+        -19,
+        -40
+      ],
+      "scale": 1.4,
+      "scroll": [
+        1,
+        1
+      ],
+      "startingAnimation": "",
+      "zIndex": 0
+    }
+  ],
+  "characters": {
+    "bf": {
+      "alpha": null,
+      "angle": null,
+      "cameraOffsets": [
+        -100,
+        -100
+      ],
+      "position": [
+        989.5,
+        885
+      ],
+      "scale": 1,
+      "scroll": null,
+      "zIndex": 300
+    },
+    "dad": {
+      "alpha": null,
+      "angle": null,
+      "cameraOffsets": [
+        150,
+        -100
+      ],
+      "position": [
+        334.5,
+        885
+      ],
+      "scale": 1,
+      "scroll": null,
+      "zIndex": 200
+    },
+    "gf": {
+      "alpha": null,
+      "angle": null,
+      "cameraOffsets": [
+        0,
+        0
+      ],
+      "position": [
+        751.5,
+        787
+      ],
+      "scale": 1,
+      "scroll": null,
+      "zIndex": 100
+    }
+  },
+  "cameraZoom": 1,
+  "directory": ""
+}

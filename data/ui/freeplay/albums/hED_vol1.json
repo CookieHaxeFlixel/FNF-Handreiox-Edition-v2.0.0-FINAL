@@ -1,0 +1,9 @@
+{
+  "version": "1.0.0",
+  "name": "Handy:ED OST Vol. 1",
+  "artists": ["HutaroZ"],
+  "albumArtAsset": "freeplay/albumRoll/hED_vol1",
+  "albumTitleAsset": "freeplay/albumRoll/hED_vol1-text",
+  "albumOSTName": "HANDY:ED OST",
+  "albumTitleOffsets": [3, -30]
+}
