@@ -1,0 +1,32 @@
+{
+ "version": "1.0.0",
+ "name": "Quarto Erect",
+ "props": [
+  {
+   "assetPath": "conceptquartohandy",
+   "atlasSettings": null,
+   "name": "concept",
+   "position": [-580, -178],
+   "scale": [1.9, 1.6]
+  }
+ ],
+ "characters": {
+  "bf": {
+   "cameraOffsets": [-100, -100],
+   "position": [1006.5, 839],
+   "zIndex": 300
+  },
+  "dad": {
+   "cameraOffsets": [150, -100],
+   "position": [616, 793],
+   "zIndex": 200
+  },
+  "gf": {
+   "cameraOffsets": [0, 0],
+   "position": [715, 783],
+   "zIndex": 100
+  }
+ },
+ "cameraZoom": 1.03,
+ "directory": "tutorial"
+}
